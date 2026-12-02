@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FAST DELIVERY ISLAMABAD</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172033;
+            position: relative;
+            min-height: 100vh;
+        }
+        /* Subtle Food Background Watermarks */
+        .food-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.06;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 3.5rem;
+            user-select: none;
+            overflow: hidden;
+        }
+        .food-bg span {
+            margin: 30px;
+            transform: rotate(-15deg);
+        }
+        header {
+            background: #101d3a;
+            color: white;
+            padding: 18px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        header h2 {
+            margin: 0;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+        }
+        nav {
+            background: #087f5b;
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 4px 8px;
+            display: inline-block;
+            font-weight: bold;
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        nav a:hover, nav a.active {
+            background: #101d3a;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 12px;
+            position: relative;
+            z-index: 2;
+        }
+        .panel {
+            display: none;
+        }
+        .panel.active {
+            display: block;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #0001;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 7px 0;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            background: #fff;
+            font-family: Arial, sans-serif;
+        }
+        button, .btn {
+            background: #087f5b;
+            color: white;
+            padding: 11px 16px;
+            border: 0;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 4px 2px;
+            font-weight: bold;
+            font-size: 0.92rem;
+        }
+        button:hover, .btn:hover {
+            opacity: 0.92;
+        }
+        .danger { background: #c0392b; }
+        .blue { background: #203864; }
+        .orange { background: #d97706; }
+        .wa-btn { background: #25D366; color: white; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        img.prod-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: #e2e8f0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 10px;
+        }
+        td, th {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background: #101d3a;
+            color: white;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+        }
+        .badge-pending { background: #d97706; }
+        .badge-ready { background: #087f5b; }
+        .badge-picked { background: #203864; }
+        .badge-delivered { background: #15803d; }
+        .message {
+            background: #d1fae5;
+            color: #087f5b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: none;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .preview-thumb {
+            width: 90px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin: 6px 0;
+            display: none;
+        }
+        .floating-wa {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: #25D366;
+            color: white;
+            padding: 11px 16px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 3px 10px #0003;
+            z-index: 99;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Watermarks -->
+    <div class="food-bg" id="foodBg"></div>
+
+    <!-- Floating Direct WhatsApp Button -->
+    <a class="floating-wa" id="floatingWaBtn" target="_blank" href="https://wa.me/923037369149">
+        WhatsApp Order
+    </a>
+
+    <!-- Clean Header -->
+    <header>
+        <h2 onclick="showPanel('home')">FAST DELIVERY ISLAMABAD</h2>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav id="mainNav">
+        <a data-panel="home" class="active" onclick="showPanel('home')">Home</a>
+        <a data-panel="cart" onclick="showPanel('cart')">Cart (<span id="navCartCount">0</span>)</a>
+        <a data-panel="admin" onclick="showPanel('admin')">Admin</a>
+        <a data-panel="shop" onclick="showPanel('shop')">Shop</a>
+        <a data-panel="rider" onclick="showPanel('rider')">Rider</a>
+    </nav>
+
+    <div class="container">
+        <div id="flashMessage" class="message"></div>
+
+        <!-- 1. HOME PAGE (SECTORS -> SHOPS -> PRODUCTS) -->
+        <div id="panel-home" class="panel active">
+            <!-- Step 1: Sectors -->
+            <div id="homeSectorsStep">
+                <h2>Choose Your Sector</h2>
+                <div class="grid" id="homeSectorsGrid"></div>
+            </div>
+
+            <!-- Step 2: Shops in Selected Sector -->
+            <div id="homeShopsStep" style="display:none;">
+                <div class="card flex-between">
+                    <h2 id="selectedSectorTitle" style="margin:0;">Shops in Sector</h2>
+                    <button class="blue" onclick="backToHomeSectors()">← Back to Sectors</button>
+                </div>
+                <div class="grid" id="sectorShopsGrid"></div>
+            </div>
+
+            <!-- Step 3: Products in Selected Shop -->
+            <div id="homeProductsStep" style="display:none;">
+                <div class="card flex-between">
+                    <div>
+                        <h2 id="selectedShopTitle" style="margin:0;">Shop Products</h2>
+                        <p id="selectedShopSubtitle" style="margin:4px 0 0; color:#555;"></p>
+                    </div>
+                    <button class="blue" onclick="backToSectorShops()">← Back to Shops</button>
+                </div>
+                <div class="grid" id="shopProductsGrid"></div>
+            </div>
+        </div>
+
+        <!-- 2. CART & CHECKOUT (APP + WHATSAPP) -->
+        <div id="panel-cart" class="panel">
+            <div class="card">
+                <h2>Your Cart</h2>
+                <div id="cartTableContainer"></div>
+            </div>
+
+            <div class="card" id="checkoutBox" style="display:none;">
+                <h2>Checkout (App + WhatsApp)</h2>
+                <input type="text" id="custName" placeholder="Your Full Name" required>
+                <input type="text" id="custPhone" placeholder="Phone Number (e.g. 0300-1234567)" required>
+                <textarea id="custAddress" placeholder="Delivery Address (Sector, Street, House #)" required></textarea>
+                <button class="wa-btn" onclick="submitCheckout()">Place Order (App + Direct WhatsApp)</button>
+                <p style="font-size:0.85rem; color:#555; margin-top:6px;">
+                    * Order saves in Admin, Shop & Rider panels AND sends directly to WhatsApp (<b id="checkoutWaNum">03037369149</b>).
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Your Orders & Live Status</h3>
+                <div id="customerOrdersContainer"></div>
+            </div>
+        </div>
+
+        <!-- 3. ADMIN PANEL -->
+        <div id="panel-admin" class="panel">
+            <div id="adminLoginCard" class="card" style="max-width:450px; margin:20px auto;">
+                <h2>Admin Login</h2>
+                <input type="text" id="adminUserInput" placeholder="Username">
+                <input type="password" id="adminPassInput" placeholder="Password">
+                <button onclick="loginAdmin()">Login</button>
+            </div>
+
+            <div id="adminDashboardContent" style="display:none;">
+                <div class="flex-between">
+                    <h2>Admin Panel (Full Access - Akram)</h2>
+                    <button class="danger" onclick="logoutAdmin()">Logout</button>
+                </div>
+
+                <div class="grid" id="adminStatsGrid"></div>
+
+                <!-- WhatsApp Number Settings -->
+                <div class="card">
+                    <h3>WhatsApp Order Number</h3>
+                    <input type="text" id="adminWaInput" placeholder="e.g. 03037369149">
+                    <button class="wa-btn" onclick="saveWhatsAppSetting()">Update WhatsApp Number</button>
+                </div>
+
+                <!-- Manage Sectors -->
+                <div class="card">
+                    <h3>Manage Sectors (Add / Edit / Remove)</h3>
+                    <input type="text" id="newSectorInput" placeholder="Example: F-10">
+                    <button onclick="adminAddSector()">Add Sector</button>
+                    <div id="adminSectorsTable"></div>
+                </div>
+
+                <!-- Add New Shop & Shop Owner Account -->
+                <div class="card">
+                    <h3>Add New Shop and Shop Account</h3>
+                    <input type="text" id="newShopName" placeholder="Shop Name">
+                    <input type="text" id="newShopCategory" placeholder="Category (Food / Grocery / Drinks)">
+                    <select id="newShopSectorSelect"></select>
+                    <input type="text" id="newShopAddress" placeholder="Shop Address">
+                    <h4>Shop Account Login</h4>
+                    <input type="text" id="newShopOwnerUser" placeholder="Shop Username">
+                    <input type="text" id="newShopOwnerPass" placeholder="Shop Password">
+                    <button onclick="adminAddShop()">Add Shop</button>
+                </div>
+
+                <!-- Create Rider or Shop Account -->
+                <div class="card">
+                    <h3>Create Rider or Shop Account</h3>
+                    <input type="text" id="newUserUsername" placeholder="Username">
+                    <input type="text" id="newUserPassword" placeholder="Password">
+                    <select id="newUserRole" onchange="toggleShopAssignSelect()">
+                        <option value="rider">Rider</option>
+                        <option value="owner">Shop</option>
+                    </select>
+                    <select id="newUserShopSelect" style="display:none;"></select>
+                    <button onclick="adminCreateUser()">Create Account</button>
+                </div>
+
+                <!-- All Shops Table -->
+                <div class="card">
+                    <h3>Registered Shops</h3>
+                    <div id="adminShopsTable"></div>
+                </div>
+
+                <!-- All Users Table -->
+                <div class="card">
+                    <h3>System Accounts (Shops & Riders)</h3>
+                    <div id="adminUsersTable"></div>
+                </div>
+
+                <!-- All Orders Table -->
+                <div class="card">
+                    <h3>All Customer Orders</h3>
+                    <div id="adminOrdersTable"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. SHOP PANEL -->
+        <div id="panel-shop" class="panel">
+            <div id="shopLoginCard" class="card" style="max-width:450px; margin:20px auto;">
+                <h2>Shop Login</h2>
+                <p style="font-size:0.85rem; color:#555;">Demo Account: Username <b>shop1</b> | Password <b>1234</b></p>
+                <input type="text" id="shopUserInput" placeholder="Username">
+                <input type="password" id="shopPassInput" placeholder="Password">
+                <button onclick="loginShop()">Login</button>
+            </div>
+
+            <div id="shopDashboardContent" style="display:none;">
+                <div class="flex-between">
+                    <h2 id="shopOwnerHeader">Shop Dashboard</h2>
+                    <button class="danger" onclick="logoutShop()">Logout</button>
+                </div>
+
+                <!-- Add Product with Direct Gallery Upload -->
+                <div class="card">
+                    <h3>Add New Product (Select Picture from Gallery)</h3>
+                    <input type="text" id="prodNameInput" placeholder="Product Name">
+                    <input type="number" id="prodPriceInput" placeholder="Price (Rs)">
+                    <textarea id="prodDescInput" placeholder="Product Description / Details"></textarea>
+                    <label><b>Select Picture from Gallery:</b></label>
+                    <input type="file" id="prodGalleryInput" accept="image/*" onchange="previewNewGalleryImage(this)">
+                    <img id="newProdPreview" class="preview-thumb" alt="Preview">
+                    <button onclick="shopAddProduct()">Add Product</button>
+                </div>
+
+                <h3>Your Products (Edit Details / Change Gallery Picture)</h3>
+                <div class="grid" id="shopOwnerProductsGrid"></div>
+
+                <div class="card">
+                    <h3>Incoming Orders for Your Shop</h3>
+                    <div id="shopOwnerOrdersTable"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. RIDER PANEL -->
+        <div id="panel-rider" class="panel">
+            <div id="riderLoginCard" class="card" style="max-width:450px; margin:20px auto;">
+                <h2>Rider Login</h2>
+                <p style="font-size:0.85rem; color:#555;">Demo Account: Username <b>rider1</b> | Password <b>1234</b></p>
+                <input type="text" id="riderUserInput" placeholder="Username">
+                <input type="password" id="riderPassInput" placeholder="Password">
+                <button onclick="loginRider()">Login</button>
+            </div>
+
+            <div id="riderDashboardContent" style="display:none;">
+                <div class="flex-between">
+                    <h2 id="riderHeaderTitle">Rider Delivery Panel</h2>
+                    <button class="danger" onclick="logoutRider()">Logout</button>
+                </div>
+                <div class="grid" id="riderOrdersGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for changing existing product picture from gallery -->
+    <input type="file" id="changeProdPicInput" accept="image/*" style="display:none;" onchange="applyChangedGalleryImage(this)">
+
+    <script>
+        // Background Watermarks (Pizza, Jalebi, Milk, Samosa, Bottles)
+        const foodEmojis = ['🍕', '🥨', '🥛', '🥟', '🥤'];
+        const bgEl = document.getElementById('foodBg');
+        for (let i = 0; i < 45; i++) {
+            const sp = document.createElement('span');
+            sp.textContent = foodEmojis[i % foodEmojis.length];
+            bgEl.appendChild(sp);
+        }
+
+        // Initial Data
+        const initialState = {
+            whatsapp: '03037369149',
+            sectors: [
+                { id: 1, name: 'F-6' },
+                { id: 2, name: 'F-7' },
+                { id: 3, name: 'G-8' },
+                { id: 4, name: 'I-8' },
+                { id: 5, name: 'H-12' },
+                { id: 6, name: 'G-13' }
+            ],
+            shops: [
+                { id: 1, name: 'Islamabad Pizza & Fast Food', category: 'Fast Food & Drinks', sectorId: 1, address: 'Super Market, F-6 Markaz' },
+                { id: 2, name: 'Al-Madina Milk & Sweets Shop', category: 'Sweets & Dairy', sectorId: 3, address: 'G-8 Markaz, Islamabad' }
+            ],
+            users: [
+                { id: 1, username: 'shop1', password: '1234', role: 'owner', shopId: 1 },
+                { id: 2, username: 'shop2', password: '1234', role: 'owner', shopId: 2 },
+                { id: 3, username: 'rider1', password: '1234', role: 'rider', shopId: null }
+            ],
+            products: [
+                { id: 101, shopId: 1, name: 'Special Fajita Pizza (Large)', price: 1450, description: 'Hot cheesy pizza with chicken tikka & olives', image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400' },
+                { id: 102, shopId: 1, name: 'Cold Drink Bottle (1.5 Liter)', price: 220, description: 'Chilled soft drink bottle', image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400' },
+                { id: 103, shopId: 2, name: 'Special Jalebi (1 Kg)', price: 650, description: 'Fresh desi ghee jalebi', image: 'https://images.unsplash.com/photo-1589119908995-c6837fa14848?w=400' },
+                { id: 104, shopId: 2, name: 'Aloo Samosa (4 Pcs) + Milk', price: 350, description: 'Samosas with chutney and fresh milk', image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400' }
+            ],
+            orders: []
+        };
+
+        let store = JSON.parse(localStorage.getItem('fastDeliveryIsbCleanFlowV2')) || initialState;
+        let cart = {};
+        let activeSectorId = null;
+        let activeShopId = null;
+        let currentShopUser = null;
+        let currentRiderUser = null;
+        let selectedNewImageBase64 = '';
+        let editingImageProductId = null;
+
+        function persist() {
+            try {
+                localStorage.setItem('fastDeliveryIsbCleanFlowV2', JSON.stringify(store));
+            } catch (e) {
+                alert('Storage full! Please delete old items or use smaller gallery images.');
+            }
+        }
+
+        function flash(msg) {
+            const box = document.getElementById('flashMessage');
+            box.textContent = msg;
+            box.style.display = 'block';
+            setTimeout(() => { box.style.display = 'none'; }, 3500);
+        }
+
+        function money(val) {
+            return 'Rs. ' + Number(val).toLocaleString();
+        }
+
+        function getSectorName(sectorId) {
+            const s = store.sectors.find(x => x.id === Number(sectorId));
+            return s ? s.name : 'Islamabad';
+        }
+
+        function formatWaIntl(num) {
+            let digits = String(num).replace(/[^0-9]/g, '');
+            if (digits.startsWith('03')) return '92' + digits.substring(1);
+            if (digits.startsWith('3') && digits.length === 10) return '92' + digits;
+            return digits;
+        }
+
+        function syncWhatsAppLinks() {
+            const intl = formatWaIntl(store.whatsapp);
+            const url = `https://wa.me/${intl}`;
+            document.getElementById('floatingWaBtn').href = url;
+            document.getElementById('checkoutWaNum').textContent = store.whatsapp;
+            const adminInp = document.getElementById('adminWaInput');
+            if (adminInp) adminInp.value = store.whatsapp;
+        }
+
+        // Gallery Image Compression
+        function compressGalleryFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 480;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.75));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewNewGalleryImage(input) {
+            if (input.files && input.files[0]) {
+                compressGalleryFile(input.files[0], function(dataUrl) {
+                    selectedNewImageBase64 = dataUrl;
+                    const prev = document.getElementById('newProdPreview');
+                    prev.src = dataUrl;
+                    prev.style.display = 'block';
+                });
+            }
+        }
+
+        function triggerChangeProductPic(prodId) {
+            editingImageProductId = prodId;
+            document.getElementById('changeProdPicInput').click();
+        }
+
+        function applyChangedGalleryImage(input) {
+            if (input.files && input.files[0] && editingImageProductId !== null) {
+                compressGalleryFile(input.files[0], function(dataUrl) {
+                    const prod = store.products.find(p => p.id === editingImageProductId);
+                    if (prod) {
+                        prod.image = dataUrl;
+                        persist();
+                        renderShopOwnerDashboard();
+                        if (activeShopId === prod.shopId) openShopProducts(activeShopId);
+                        flash('Product picture updated from gallery.');
+                    }
+                    editingImageProductId = null;
+                    input.value = '';
+                });
+            }
+        }
+
+        // Panel Navigation
+        function showPanel(panelId) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('#mainNav a').forEach(a => a.classList.remove('active'));
+            document.getElementById('panel-' + panelId).classList.add('active');
+            const navLink = document.querySelector(`#mainNav a[data-panel="${panelId}"]`);
+            if (navLink) navLink.classList.add('active');
+
+            if (panelId === 'home') {
+                backToHomeSectors();
+            } else if (panelId === 'cart') {
+                renderCartView();
+            } else if (panelId === 'admin') {
+                if (document.getElementById('adminDashboardContent').style.display === 'block') {
+                    renderAdminDashboard();
+                }
+            } else if (panelId === 'shop') {
+                if (currentShopUser) renderShopOwnerDashboard();
+            } else if (panelId === 'rider') {
+                if (currentRiderUser) renderRiderDashboard();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------------- HOME FLOW: SECTORS -> SHOPS -> PRODUCTS ----------------
+        function backToHomeSectors() {
+            activeSectorId = null;
+            activeShopId = null;
+            document.getElementById('homeSectorsStep').style.display = 'block';
+            document.getElementById('homeShopsStep').style.display = 'none';
+            document.getElementById('homeProductsStep').style.display = 'none';
+
+            const grid = document.getElementById('homeSectorsGrid');
+            if (store.sectors.length === 0) {
+                grid.innerHTML = '<div class="card"><p>No sectors added yet.</p></div>';
+                return;
+            }
+            grid.innerHTML = store.sectors.map(s => `
+                <div class="card">
+                    <h3>${s.name}</h3>
+                    <button onclick="openSectorShops(${s.id})">View Shops</button>
+                </div>
+            `).join('');
+        }
+
+        function openSectorShops(sectorId) {
+            activeSectorId = sectorId;
+            activeShopId = null;
+            document.getElementById('homeSectorsStep').style.display = 'none';
+            document.getElementById('homeShopsStep').style.display = 'block';
+            document.getElementById('homeProductsStep').style.display = 'none';
+
+            const secName = getSectorName(sectorId);
+            document.getElementById('selectedSectorTitle').textContent = `Shops in ${secName}`;
+
+            const shops = store.shops.filter(sh => Number(sh.sectorId) === Number(sectorId));
+            const grid = document.getElementById('sectorShopsGrid');
+            if (shops.length === 0) {
+                grid.innerHTML = '<div class="card"><p>No shops registered in this sector yet.</p></div>';
+                return;
+            }
+            grid.innerHTML = shops.map(sh => `
+                <div class="card">
+                    <h3>${sh.name}</h3>
+                    <p>${sh.category || ''}</p>
+                    <p><small>${sh.address || ''}</small></p>
+                    <button onclick="openShopProducts(${sh.id})">Open Shop</button>
+                </div>
+            `).join('');
+        }
+
+        function backToSectorShops() {
+            if (activeSectorId !== null) {
+                openSectorShops(activeSectorId);
+            } else {
+                backToHomeSectors();
+            }
+        }
+
+        function openShopProducts(shopId) {
+            activeShopId = shopId;
+            const sh = store.shops.find(s => s.id === shopId);
+            if (!sh) return;
+
+            document.getElementById('homeSectorsStep').style.display = 'none';
+            document.getElementById('homeShopsStep').style.display = 'none';
+            document.getElementById('homeProductsStep').style.display = 'block';
+
+            document.getElementById('selectedShopTitle').textContent = sh.name;
+            document.getElementById('selectedShopSubtitle').textContent = `${sh.category || ''} | Sector: ${getSectorName(sh.sectorId)} | ${sh.address || ''}`;
+
+            const prods = store.products.filter(p => p.shopId === shopId);
+            const grid = document.getElementById('shopProductsGrid');
+            if (prods.length === 0) {
+                grid.innerHTML = '<div class="card"><p>No products added to this shop yet.</p></div>';
+                return;
+            }
+            grid.innerHTML = prods.map(p => `
+                <div class="card">
+                    ${p.image ? `<img class="prod-img" src="${p.image}" alt="${p.name}">` : ''}
+                    <h3>${p.name}</h3>
+                    <p>${p.description || ''}</p>
+                    <b>${money(p.price)}</b>
+                    <input type="number" id="qty_${p.id}" value="1" min="1" max="99">
+                    <button onclick="addToCart(${p.id}, document.getElementById('qty_${p.id}').value)">Add to Cart</button>
+                </div>
+            `).join('');
+        }
+
+        // ---------------- CART & DUAL CHECKOUT ----------------
+        function updateCartBadge() {
+            const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+            document.getElementById('navCartCount').textContent = totalItems;
+        }
+
+        function addToCart(productId, qty) {
+            const q = Math.max(1, Math.min(parseInt(qty || 1, 10), 99));
+            cart[productId] = (cart[productId] || 0) + q;
+            updateCartBadge();
+            flash('Product added to cart.');
+        }
+
+        function clearCart() {
+            cart = {};
+            updateCartBadge();
+            renderCartView();
+        }
+
+        function renderCartView() {
+            const container = document.getElementById('cartTableContainer');
+            const checkoutBox = document.getElementById('checkoutBox');
+            const keys = Object.keys(cart);
+
+            if (keys.length === 0) {
+                container.innerHTML = '<p>Your cart is empty.</p>';
+                checkoutBox.style.display = 'none';
+                renderCustomerOrders();
+                return;
+            }
+
+            let total = 0;
+            let rows = '';
+            keys.forEach(pid => {
+                const p = store.products.find(x => x.id === Number(pid));
+                if (p) {
+                    const qty = cart[pid];
+                    const sub = p.price * qty;
+                    total += sub;
+                    rows += `<tr>
+                        <td>${p.name}</td>
+                        <td>${qty}</td>
+                        <td>${money(sub)}</td>
+                    </tr>`;
+                }
+            });
+
+            container.innerHTML = `
+                <table>
+                    <tr><th>Product</th><th>Quantity</th><th>Price</th></tr>
+                    ${rows}
+                </table>
+                <h3>Total: ${money(total)}</h3>
+                <button class="danger" onclick="clearCart()">Clear Cart</button>
+            `;
+            checkoutBox.style.display = 'block';
+            renderCustomerOrders();
+        }
+
+        function buildOrderWhatsAppUrl(order) {
+            const intl = formatWaIntl(store.whatsapp);
+            const lines = [
+                `FAST DELIVERY ORDER #${order.id}`,
+                `Name: ${order.customerName}`,
+                `Phone: ${order.phone}`,
+                `Address: ${order.address}`,
+                ...order.items.map(it => `${it.name} x ${it.quantity} = Rs.${it.price * it.quantity}`),
+                `Total: Rs.${order.total}`
+            ];
+            return `https://wa.me/${intl}?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+
+        function submitCheckout() {
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            if (!name || !phone || !address) {
+                alert('Please fill all checkout fields.');
+                return;
+            }
+
+            let total = 0;
+            const items = [];
+            Object.keys(cart).forEach(pid => {
+                const p = store.products.find(x => x.id === Number(pid));
+                if (p) {
+                    const qty = cart[pid];
+                    total += p.price * qty;
+                    items.push({ shopId: p.shopId, name: p.name, quantity: qty, price: p.price });
+                }
+            });
+
+            if (items.length === 0) return;
+
+            const orderObj = {
+                id: Math.floor(1000 + Math.random() * 9000),
+                customerName: name,
+                phone,
+                address,
+                items,
+                total,
+                status: 'Pending',
+                riderName: 'Unassigned'
+            };
+
+            store.orders.unshift(orderObj);
+            persist();
+            cart = {};
+            updateCartBadge();
+            renderCartView();
+
+            const waUrl = buildOrderWhatsAppUrl(orderObj);
+            window.open(waUrl, '_blank');
+            flash(`Order #${orderObj.id} placed in App & opened in WhatsApp!`);
+        }
+
+        function renderCustomerOrders() {
+            const container = document.getElementById('customerOrdersContainer');
+            if (store.orders.length === 0) {
+                container.innerHTML = '<p>No orders placed yet.</p>';
+                return;
+            }
+            container.innerHTML = store.orders.map(o => `
+                <div class="card" style="border:1px solid #e2e8f0;">
+                    <div class="flex-between">
+                        <strong>Order #${o.id} — ${o.customerName}</strong>
+                        <span class="badge ${getStatusBadge(o.status)}">${o.status}</span>
+                    </div>
+                    <p>${o.items.map(i => `${i.name} x${i.quantity}`).join(', ')} | <b>${money(o.total)}</b></p>
+                    <p><small>Address: ${o.address} | Rider: ${o.riderName}</small></p>
+                    <a class="btn wa-btn" target="_blank" href="${buildOrderWhatsAppUrl(o)}">Send Order on WhatsApp</a>
+                </div>
+            `).join('');
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Pending') return 'badge-pending';
+            if (status === 'Ready for Pickup') return 'badge-ready';
+            if (status === 'Picked Up') return 'badge-picked';
+            return 'badge-delivered';
+        }
+
+        // ---------------- ADMIN PANEL ----------------
+        function loginAdmin() {
+            const u = document.getElementById('adminUserInput').value.trim();
+            const p = document.getElementById('adminPassInput').value.trim();
+            if (u === 'Akram' && p === 'Alijan@1574@1663') {
+                document.getElementById('adminLoginCard').style.display = 'none';
+                document.getElementById('adminDashboardContent').style.display = 'block';
+                renderAdminDashboard();
+            } else {
+                alert('Username or password is incorrect.');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminLoginCard').style.display = 'block';
+            document.getElementById('adminDashboardContent').style.display = 'none';
+        }
+
+        function saveWhatsAppSetting() {
+            const val = document.getElementById('adminWaInput').value.trim();
+            if (!val) return alert('Enter a valid WhatsApp number.');
+            store.whatsapp = val;
+            persist();
+            syncWhatsAppLinks();
+            flash('WhatsApp number updated.');
+        }
+
+        function toggleShopAssignSelect() {
+            const role = document.getElementById('newUserRole').value;
+            document.getElementById('newUserShopSelect').style.display = role === 'owner' ? 'block' : 'none';
+        }
+
+        function renderAdminDashboard() {
+            syncWhatsAppLinks();
+            document.getElementById('adminStatsGrid').innerHTML = `
+                <div class="card"><h3>Sectors</h3><h2>${store.sectors.length}</h2></div>
+                <div class="card"><h3>Shops</h3><h2>${store.shops.length}</h2></div>
+                <div class="card"><h3>Products</h3><h2>${store.products.length}</h2></div>
+                <div class="card"><h3>Orders</h3><h2>${store.orders.length}</h2></div>
+            `;
+
+            document.getElementById('newShopSectorSelect').innerHTML = store.sectors.map(s =>
+                `<option value="${s.id}">${s.name}</option>`
+            ).join('');
+
+            document.getElementById('newUserShopSelect').innerHTML = store.shops.map(sh =>
+                `<option value="${sh.id}">${sh.name}</option>`
+            ).join('');
+
+            document.getElementById('adminSectorsTable').innerHTML = `
+                <table>
+                    <tr><th>Sector</th><th>Edit</th><th>Remove</th></tr>
+                    ${store.sectors.map(s => `
+                        <tr>
+                            <td><b>${s.name}</b></td>
+                            <td><button class="blue" onclick="adminEditSector(${s.id})">Edit</button></td>
+                            <td><button class="danger" onclick="adminDeleteSector(${s.id})">Delete</button></td>
+                        </tr>
+                    `).join('')}
+                </table>
+            `;
+
+            document.getElementById('adminShopsTable').innerHTML = `
+                <table>
+                    <tr><th>Name</th><th>Category</th><th>Sector</th><th>Action</th></tr>
+                    ${store.shops.map(sh => `
+                        <tr>
+                            <td>${sh.name}</td>
+                            <td>${sh.category || ''}</td>
+                            <td>${getSectorName(sh.sectorId)}</td>
+                            <td><button class="danger" onclick="adminDeleteShop(${sh.id})">Remove</button></td>
+                        </tr>
+                    `).join('')}
+                </table>
+            `;
+
+            document.getElementById('adminUsersTable').innerHTML = `
+                <table>
+                    <tr><th>Username</th><th>Password</th><th>Role</th><th>Shop</th><th>Action</th></tr>
+                    ${store.users.map(u => {
+                        const sh = store.shops.find(x => x.id === u.shopId);
+                        return `<tr>
+                            <td>${u.username}</td>
+                            <td>${u.password}</td>
+                            <td>${u.role === 'owner' ? 'SHOP' : 'RIDER'}</td>
+                            <td>${sh ? sh.name : '-'}</td>
+                            <td><button class="danger" onclick="adminDeleteUser(${u.id})">Delete</button></td>
+                        </tr>`;
+                    }).join('')}
+                </table>
+            `;
+
+            document.getElementById('adminOrdersTable').innerHTML = `
+                <table>
+                    <tr><th>Order #</th><th>Customer</th><th>Phone</th><th>Address</th><th>Total</th><th>Status</th><th>Rider</th></tr>
+                    ${store.orders.map(o => `
+                        <tr>
+                            <td>#${o.id}</td>
+                            <td>${o.customerName}</td>
+                            <td>${o.phone}</td>
+                            <td>${o.address}</td>
+                            <td>${money(o.total)}</td>
+                            <td><b>${o.status}</b></td>
+                            <td>${o.riderName}</td>
+                        </tr>
+                    `).join('')}
+                </table>
+            `;
+        }
+
+        function adminAddSector() {
+            const val = document.getElementById('newSectorInput').value.trim().toUpperCase();
+            if (!val) return;
+            store.sectors.push({ id: Date.now(), name: val });
+            document.getElementById('newSectorInput').value = '';
+            persist();
+            renderAdminDashboard();
+            flash('Sector added.');
+        }
+
+        function adminEditSector(id) {
+            const sec = store.sectors.find(s => s.id === id);
+            const updated = prompt('Enter updated sector name:', sec.name);
+            if (updated && updated.trim()) {
+                sec.name = updated.trim().toUpperCase();
+                persist();
+                renderAdminDashboard();
+                flash('Sector updated.');
+            }
+        }
+
+        function adminDeleteSector(id) {
+            if (!confirm('Remove this sector?')) return;
+            store.sectors = store.sectors.filter(s => s.id !== id);
+            persist();
+            renderAdminDashboard();
+            flash('Sector removed.');
+        }
+
+        function adminAddShop() {
+            const name = document.getElementById('newShopName').value.trim();
+            const category = document.getElementById('newShopCategory').value.trim();
+            const sectorId = Number(document.getElementById('newShopSectorSelect').value);
+            const address = document.getElementById('newShopAddress').value.trim();
+            const ownerUser = document.getElementById('newShopOwnerUser').value.trim();
+            const ownerPass = document.getElementById('newShopOwnerPass').value.trim();
+
+            if (!name) return alert('Shop Name is required.');
+            const shopId = Date.now();
+            store.shops.push({ id: shopId, name, category, sectorId, address });
+
+            if (ownerUser && ownerPass) {
+                store.users.push({ id: Date.now() + 1, username: ownerUser, password: ownerPass, role: 'owner', shopId });
+            }
+
+            document.getElementById('newShopName').value = '';
+            document.getElementById('newShopCategory').value = '';
+            document.getElementById('newShopAddress').value = '';
+            document.getElementById('newShopOwnerUser').value = '';
+            document.getElementById('newShopOwnerPass').value = '';
+
+            persist();
+            renderAdminDashboard();
+            flash('Shop and account created.');
+        }
+
+        function adminDeleteShop(id) {
+            if (!confirm('Delete this shop?')) return;
+            store.shops = store.shops.filter(s => s.id !== id);
+            store.users = store.users.filter(u => u.shopId !== id);
+            persist();
+            renderAdminDashboard();
+            flash('Shop deleted.');
+        }
+
+        function adminCreateUser() {
+            const username = document.getElementById('newUserUsername').value.trim();
+            const password = document.getElementById('newUserPassword').value.trim();
+            const role = document.getElementById('newUserRole').value;
+            const shopId = role === 'owner' ? Number(document.getElementById('newUserShopSelect').value) : null;
+
+            if (!username || !password) return alert('Username and password are required.');
+            store.users.push({ id: Date.now(), username, password, role, shopId });
+
+            document.getElementById('newUserUsername').value = '';
+            document.getElementById('newUserPassword').value = '';
+            persist();
+            renderAdminDashboard();
+            flash('Account created.');
+        }
+
+        function adminDeleteUser(id) {
+            store.users = store.users.filter(u => u.id !== id);
+            persist();
+            renderAdminDashboard();
+            flash('User removed.');
+        }
+
+        // ---------------- SHOP PANEL ----------------
+        function loginShop() {
+            const u = document.getElementById('shopUserInput').value.trim();
+            const p = document.getElementById('shopPassInput').value.trim();
+            const user = store.users.find(x => x.username === u && x.password === p && x.role === 'owner');
+            if (user) {
+                currentShopUser = user;
+                document.getElementById('shopLoginCard').style.display = 'none';
+                document.getElementById('shopDashboardContent').style.display = 'block';
+                renderShopOwnerDashboard();
+            } else {
+                alert('Invalid Shop username or password.');
+            }
+        }
+
+        function logoutShop() {
+            currentShopUser = null;
+            document.getElementById('shopLoginCard').style.display = 'block';
+            document.getElementById('shopDashboardContent').style.display = 'none';
+        }
+
+        function renderShopOwnerDashboard() {
+            if (!currentShopUser) return;
+            const sh = store.shops.find(s => s.id === currentShopUser.shopId);
+            document.getElementById('shopOwnerHeader').textContent = sh ? `${sh.name} (${getSectorName(sh.sectorId)})` : 'Shop Dashboard';
+
+            const prods = store.products.filter(p => p.shopId === currentShopUser.shopId);
+            document.getElementById('shopOwnerProductsGrid').innerHTML = prods.map(p => `
+                <div class="card">
+                    ${p.image ? `<img class="prod-img" src="${p.image}" alt="${p.name}">` : ''}
+                    <h3>${p.name}</h3>
+                    <p>${p.description || ''}</p>
+                    <b>${money(p.price)}</b>
+                    <div style="margin-top:8px;">
+                        <button class="blue" onclick="shopEditProduct(${p.id})">Edit Details</button>
+                        <button class="orange" onclick="triggerChangeProductPic(${p.id})">Change Pic</button>
+                        <button class="danger" onclick="shopDeleteProduct(${p.id})">Delete</button>
+                    </div>
+                </div>
+            `).join('');
+
+            const shopOrders = store.orders.filter(o => o.items.some(it => it.shopId === currentShopUser.shopId));
+            document.getElementById('shopOwnerOrdersTable').innerHTML = shopOrders.length === 0
+                ? '<p>No orders yet.</p>'
+                : `<table>
+                    <tr><th>Order #</th><th>Customer</th><th>Phone</th><th>Items</th><th>Status</th><th>Action</th></tr>
+                    ${shopOrders.map(o => `
+                        <tr>
+                            <td>#${o.id}</td>
+                            <td>${o.customerName}</td>
+                            <td>${o.phone}</td>
+                            <td>${o.items.filter(it => it.shopId === currentShopUser.shopId).map(it => `${it.name} x${it.quantity}`).join(', ')}</td>
+                            <td><b>${o.status}</b></td>
+                            <td>${o.status === 'Pending' ? `<button onclick="shopMarkOrderReady(${o.id})">Mark Ready</button>` : '-'}</td>
+                        </tr>
+                    `).join('')}
+                </table>`;
+        }
+
+        function shopAddProduct() {
+            const name = document.getElementById('prodNameInput').value.trim();
+            const price = Number(document.getElementById('prodPriceInput').value);
+            const description = document.getElementById('prodDescInput').value.trim();
+            if (!name || !price) return alert('Product Name and Price are required.');
+
+            store.products.push({
+                id: Date.now(),
+                shopId: currentShopUser.shopId,
+                name,
+                price,
+                description,
+                image: selectedNewImageBase64 || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400'
+            });
+
+            document.getElementById('prodNameInput').value = '';
+            document.getElementById('prodPriceInput').value = '';
+            document.getElementById('prodDescInput').value = '';
+            document.getElementById('prodGalleryInput').value = '';
+            selectedNewImageBase64 = '';
+            const prev = document.getElementById('newProdPreview');
+            prev.style.display = 'none';
+            prev.src = '';
+
+            persist();
+            renderShopOwnerDashboard();
+            flash('Product added successfully.');
+        }
+
+        function shopEditProduct(id) {
+            const p = store.products.find(x => x.id === id);
+            const newName = prompt('Product Name:', p.name);
+            const newPrice = prompt('Price (Rs):', p.price);
+            const newDesc = prompt('Description:', p.description);
+            if (newName) p.name = newName.trim();
+            if (newPrice) p.price = Number(newPrice);
+            if (newDesc !== null) p.description = newDesc.trim();
+            persist();
+            renderShopOwnerDashboard();
+            flash('Product updated.');
+        }
+
+        function shopDeleteProduct(id) {
+            store.products = store.products.filter(x => x.id !== id);
+            persist();
+            renderShopOwnerDashboard();
+            flash('Product deleted.');
+        }
+
+        function shopMarkOrderReady(orderId) {
+            const o = store.orders.find(x => x.id === orderId);
+            if (o) {
+                o.status = 'Ready for Pickup';
+                persist();
+                renderShopOwnerDashboard();
+                flash('Order marked Ready for Pickup.');
+            }
+        }
+
+        // ---------------- RIDER PANEL ----------------
+        function loginRider() {
+            const u = document.getElementById('riderUserInput').value.trim();
+            const p = document.getElementById('riderPassInput').value.trim();
+            const user = store.users.find(x => x.username === u && x.password === p && x.role === 'rider');
+            if (user) {
+                currentRiderUser = user;
+                document.getElementById('riderLoginCard').style.display = 'none';
+                document.getElementById('riderDashboardContent').style.display = 'block';
+                document.getElementById('riderHeaderTitle').textContent = `Rider Panel — ${user.username}`;
+                renderRiderDashboard();
+            } else {
+                alert('Invalid Rider username or password.');
+            }
+        }
+
+        function logoutRider() {
+            currentRiderUser = null;
+            document.getElementById('riderLoginCard').style.display = 'block';
+            document.getElementById('riderDashboardContent').style.display = 'none';
+        }
+
+        function renderRiderDashboard() {
+            if (!currentRiderUser) return;
+            const grid = document.getElementById('riderOrdersGrid');
+            if (store.orders.length === 0) {
+                grid.innerHTML = '<div class="card"><p>No delivery orders available yet.</p></div>';
+                return;
+            }
+            grid.innerHTML = store.orders.map(o => `
+                <div class="card">
+                    <h3>Order #${o.id} <span class="badge ${getStatusBadge(o.status)}">${o.status}</span></h3>
+                    <p><b>Customer:</b> ${o.customerName}</p>
+                    <p><b>Phone:</b> ${o.phone}</p>
+                    <p><b>Address:</b> ${o.address}</p>
+                    <p><b>Items:</b> ${o.items.map(i => `${i.name} x${i.quantity}`).join(', ')}</p>
+                    <p><b>COD Total:</b> ${money(o.total)}</p>
+                    <select id="rider_status_${o.id}">
+                        <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                        <option value="Picked Up" ${o.status === 'Picked Up' ? 'selected' : ''}>Picked Up</option>
+                        <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                    </select>
+                    <button onclick="riderUpdateStatus(${o.id})">Update Status</button>
+                </div>
+            `).join('');
+        }
+
+        function riderUpdateStatus(orderId) {
+            const o = store.orders.find(x => x.id === orderId);
+            const newSt = document.getElementById('rider_status_' + orderId).value;
+            if (o) {
+                o.status = newSt;
+                o.riderName = currentRiderUser.username;
+                persist();
+                renderRiderDashboard();
+                flash(`Order #${o.id} updated to ${newSt}.`);
+            }
+        }
+
+        // Initialize App
+        syncWhatsAppLinks();
+        updateCartBadge();
+        backToHomeSectors();
+    </script>
+</body>
+</html>
