@@ -1188,29 +1188,9 @@
         }
 
         // Initialize App
-        <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyB60XfBaxyPxXS2KVw5fQI8TZq5SVU7P_s",
-    authDomain: "fast-delivery-islamabad.firebaseapp.com",
-    projectId: "fast-delivery-islamabad",
-    storageBucket: "fast-delivery-islamabad.firebasestorage.app",
-    messagingSenderId: "933026715016",
-    appId: "1:933026715016:web:53e7a718a80e6f31e8963d",
-    measurementId: "G-TJV9KFV4YG"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script>
+        syncWhatsAppLinks();
+        updateCartBadge();
+        backToHomeSectors();
     </script>
 </body>
 </html>
